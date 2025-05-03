@@ -1,0 +1,11 @@
+{% extends 'auctions/layout.html' %}
+
+    {% block body %}
+
+    <h1>Create auctions list</h1>
+    <form method="post">
+        {% csrf_token %}
+         {{form.as_p}}
+        <button type="submit">Submit Listings</button>
+     </form>
+    {% endblock %}

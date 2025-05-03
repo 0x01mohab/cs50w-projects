@@ -1,0 +1,75 @@
+{% extends 'auctions/layout.html' %}
+
+{% block body %}
+<h1>Listing: {{ listing.title }}</h1>
+<br><br>
+<!-- watchlist-->
+ <form method="post"> 
+    {% csrf_token %}
+    <button type="submit" name="watchlist" value="1">WatchList</button>
+ </form>
+<div>
+    <img src="{{ listing.image_url }}">
+</div>
+
+<div>
+    <p>{{ listing.description }}</p>
+    
+    <h3>
+        {% if bid.exists %}
+            ${{ bid.last.amount }}
+        {% else %}
+            ${{ listing.starting_bid }}
+        {% endif %}
+    </h3>
+
+    <h4>
+        {{ bid.count }} bid(s) so far.
+    </h4>
+
+    <!-- Bid Form -->
+    <form method="post">
+        {% csrf_token %}
+        {{ bid_form.as_p }}
+        <input type="hidden" name="form_type" value="bid">
+        <button type="submit">Place Bid</button>
+        
+        {% if message %}
+            <div style="color: red;">{{ message }}</div>
+        {% endif %}
+    </form>
+
+    <h3>Details</h3>
+    <ul>
+        <li>Listed by: {{ listing.creator }}</li>
+        <li>Category: {{ listing.category }}</li>
+        <li>Created at: {{ listing.created_at }}</li>
+    </ul>
+
+    <h3>Comments</h3>
+    <ul>
+        {% for comment in comments %}
+            <li>
+                Commented by {{ comment.user }}: {{ comment.text }}<br>
+                At: {{ comment.created_at }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <!-- Comment Form -->
+    <form method="post">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <input type="hidden" name="form_type" value="comment">
+        <button type="submit">Add Comment</button>
+    </form><br><br>
+    {% if show %}
+    <!-- close button -->
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" name="close" value="1">close</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}
